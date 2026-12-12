@@ -1,0 +1,31 @@
+#!/bin/sh
+# WrtMax first-boot defaults. Conservative radio policy: radios stay disabled
+# until an administrator sets a strong passphrase and confirms local regulation.
+set -eu
+
+uci -q set network.lan=interface
+uci -q set network.lan.device='br-lan'
+uci -q set network.lan.proto='static'
+uci -q set network.lan.ipaddr='192.168.1.20'
+uci -q set network.lan.netmask='255.255.255.0'
+
+# Do not delete physical devices or fabricate a switch/DSA topology here.
+uci -q delete network.wan 2>/dev/null || true
+uci -q delete network.wan6 2>/dev/null || true
+uci -q delete dhcp.wan 2>/dev/null || true
+uci -q delete dhcp.wan6 2>/dev/null || true
+uci -q set dhcp.lan.ignore='1'
+uci -q set dhcp.lan.dhcpv6='disabled'
+uci -q set dhcp.lan.ra='disabled'
+
+for radio in radio0 radio1; do
+    if uci -q get wireless."$radio" >/dev/null 2>&1; then
+        uci -q set wireless."$radio".disabled='1'
+    fi
+done
+
+# Do not set non-compliant transmit power or open SSIDs as production defaults.
+uci -q commit network
+uci -q commit dhcp
+uci -q commit wireless
+exit 0

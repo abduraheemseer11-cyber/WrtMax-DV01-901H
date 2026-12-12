@@ -1,0 +1,1 @@
+The supplied WrtMax logo and reference screenshots are preserved in this repository. The CSS theme uses the purple palette and responsive card styling from the references. The login reference is included for implementation guidance; the upstream LuCI login template is not replaced by an unsafe custom authentication handler.

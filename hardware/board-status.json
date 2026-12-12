@@ -1,0 +1,12 @@
+{
+  "vendor": "DAVOLINK",
+  "model": "DV01-901H",
+  "soc_claimed_by_request": "Qualcomm IPQ4018",
+  "status": "UNVERIFIED",
+  "verified_revision": null,
+  "nand_layout_verified": false,
+  "ethernet_topology_verified": false,
+  "gpio_map_verified": false,
+  "wifi_calibration_verified": false,
+  "recovery_tested": false
+}

@@ -1,0 +1,8 @@
+config advanced 'main'
+        option range 'auto'
+        option nat '0'
+        option dhcp '0'
+        option firewall '1'
+        option watchcat '0'
+        option broadband '0'
+        option fake_mesh '0'

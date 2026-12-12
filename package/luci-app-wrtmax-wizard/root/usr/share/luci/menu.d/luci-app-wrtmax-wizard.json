@@ -1,0 +1,33 @@
+{
+  "admin/wrtmax": {
+    "title": "WrtMax",
+    "order": 5,
+    "action": {
+      "type": "firstchild"
+    }
+  },
+  "admin/wrtmax/wizard": {
+    "title": "البرمجة السريعة",
+    "order": 10,
+    "action": {
+      "type": "view",
+      "path": "wrtmax/wizard"
+    }
+  },
+  "admin/wrtmax/security": {
+    "title": "إعدادات الحماية",
+    "order": 20,
+    "action": {
+      "type": "view",
+      "path": "wrtmax/security"
+    }
+  },
+  "admin/wrtmax/advanced": {
+    "title": "إعدادات متقدمة",
+    "order": 30,
+    "action": {
+      "type": "view",
+      "path": "wrtmax/advanced"
+    }
+  }
+}

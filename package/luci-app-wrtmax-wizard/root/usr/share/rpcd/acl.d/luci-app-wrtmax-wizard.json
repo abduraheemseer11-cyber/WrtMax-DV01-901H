@@ -1,0 +1,27 @@
+{
+  "luci-app-wrtmax-wizard": {
+    "description": "Grant WrtMax wizard access to limited UCI and service operations",
+    "read": {
+      "ubus": {
+        "uci": [
+          "get"
+        ],
+        "system": [
+          "board"
+        ]
+      }
+    },
+    "write": {
+      "ubus": {
+        "uci": [
+          "set",
+          "apply",
+          "confirm",
+          "rollback",
+          "delete",
+          "add"
+        ]
+      }
+    }
+  }
+}

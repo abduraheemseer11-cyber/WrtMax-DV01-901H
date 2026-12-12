@@ -1,0 +1,8 @@
+.build/
+bin/
+build_dir/
+staging_dir/
+tmp/
+*.log
+*.bin
+*.img

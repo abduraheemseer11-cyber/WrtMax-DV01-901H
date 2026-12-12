@@ -1,0 +1,7 @@
+config setup 'main'
+        option mode 'ap'
+        option ipaddr '192.168.1.20'
+        option ssid 'WrtMax_AP'
+        option channel24 '6'
+        option channel5 '36'
+        option clean '0'

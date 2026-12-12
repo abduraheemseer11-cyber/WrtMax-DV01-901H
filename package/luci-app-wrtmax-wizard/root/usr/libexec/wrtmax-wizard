@@ -1,0 +1,18 @@
+#!/bin/sh
+# Validated, conservative backend entry point for future wizard actions.
+# It intentionally rejects unimplemented topology changes rather than guessing.
+set -eu
+action="${1:-}"
+case "$action" in
+  status)
+    ubus call system board
+    ;;
+  apply)
+    echo "WrtMax: apply requires a verified board profile; no network changes made." >&2
+    exit 78
+    ;;
+  *)
+    echo "Usage: $0 {status|apply}" >&2
+    exit 64
+    ;;
+esac
