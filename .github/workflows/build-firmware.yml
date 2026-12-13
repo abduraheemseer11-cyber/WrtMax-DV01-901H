@@ -89,7 +89,7 @@ jobs:
         working-directory: immortalwrt
         run: |
           make defconfig
-          make -j"$(nproc)" V=s
+          make -j"$(nproc)" || make -j1 V=s
       - name: Collect images
         run: |
           set -euo pipefail
