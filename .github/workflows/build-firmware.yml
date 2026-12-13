@@ -76,7 +76,15 @@ jobs:
           cp -a package/luci-theme-wrtmax immortalwrt/package/
           cp -a package/luci-app-wrtmax-wizard immortalwrt/package/
           cp -a files/. immortalwrt/files/
-          cp -a target/linux/ipq40xx/dts/. immortalwrt/target/linux/ipq40xx/dts/
+          
+          # Place DTS in both legacy and Linux 6.6 qcom/ paths with exact expected filenames
+          mkdir -p immortalwrt/target/linux/ipq40xx/dts
+          mkdir -p immortalwrt/target/linux/ipq40xx/files/arch/arm/boot/dts/qcom
+          cp -f target/linux/ipq40xx/dts/qcom-ipq4019-davolink-dv01-901h.dts immortalwrt/target/linux/ipq40xx/dts/qcom-ipq4019-davolink-dv01-901h.dts
+          cp -f target/linux/ipq40xx/dts/qcom-ipq4019-davolink-dv01-901h.dts immortalwrt/target/linux/ipq40xx/dts/qcom-ipq4019-dv01-901h.dts
+          cp -f target/linux/ipq40xx/dts/qcom-ipq4019-davolink-dv01-901h.dts immortalwrt/target/linux/ipq40xx/files/arch/arm/boot/dts/qcom/qcom-ipq4019-davolink-dv01-901h.dts
+          cp -f target/linux/ipq40xx/dts/qcom-ipq4019-davolink-dv01-901h.dts immortalwrt/target/linux/ipq40xx/files/arch/arm/boot/dts/qcom/qcom-ipq4019-dv01-901h.dts
+
           cp -a target/linux/ipq40xx/base-files/. immortalwrt/target/linux/ipq40xx/base-files/
           cat target/linux/ipq40xx/image/davolink-dv01-901h.mk >> immortalwrt/target/linux/ipq40xx/image/generic.mk
           cp -a config/wrtmax.config immortalwrt/.config
