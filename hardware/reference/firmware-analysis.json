@@ -1,0 +1,190 @@
+{
+  "firmware_file": "witwrt-24.10.8-ipq40xx-generic-davolink_dv01-901h-squashfs-sysupgrade.bin",
+  "firmware_size_bytes": 12637252,
+  "firmware_sha256": "0dd86afcf610b74fc0e96a4631114649722121eea2227b11b1f48f28a8b34d60",
+  "archive_members": [
+    {
+      "path": "CONTROL",
+      "content": "BOARD=davolink_dv01-901h"
+    },
+    {
+      "path": "kernel",
+      "size": 5091184,
+      "sha256": "5ed5907de865eb1c8521308cce0616124398b7e092c875645b80699793590dd6",
+      "format": "FIT/FDT"
+    },
+    {
+      "path": "root",
+      "size": 7532544,
+      "sha256": "e894b11f92d4ee826317c316d35f5096db97ed9fe7b96f79f2c7bbdac3ad713d",
+      "format": "SquashFS"
+    }
+  ],
+  "kernel": {
+    "description": "ARM OpenWrt Linux-6.6.144",
+    "fit_arch": "arm"
+  },
+  "device_tree": {
+    "embedded_offset_in_kernel": 5070888,
+    "size_bytes": 18931,
+    "model": "DAVOLINK DV01-901H",
+    "compatible": "davolink,dv01-901h",
+    "memory_reg": [
+      "0x80000000",
+      "0x10000000"
+    ],
+    "cpu_compatible": "arm,cortex-a7",
+    "switch_compatible": "qca,ipq4019-qca8337n",
+    "wifi_nodes": [
+      {
+        "node": "/soc/wifi@a000000",
+        "compatible": "qcom,ipq4019-wifi",
+        "calibration_variant": "davolink,dv01-901h"
+      },
+      {
+        "node": "/soc/wifi@a800000",
+        "compatible": "qcom,ipq4019-wifi",
+        "calibration_variant": "davolink,dv01-901h"
+      }
+    ],
+    "ethernet_ports": [
+      {
+        "switch_port": 1,
+        "label": "lan4"
+      },
+      {
+        "switch_port": 2,
+        "label": "lan3"
+      },
+      {
+        "switch_port": 3,
+        "label": "lan2"
+      },
+      {
+        "switch_port": 4,
+        "label": "lan1"
+      },
+      {
+        "switch_port": 5,
+        "label": "wan"
+      }
+    ],
+    "usb_controllers": [
+      "USB SS PHY",
+      "USB HS PHY",
+      "DWC3"
+    ],
+    "reset_key": "/soc/keys/reset",
+    "leds": [
+      "green:wlan",
+      "green:lan4",
+      "green:lan3",
+      "green:lan2",
+      "green:lan1",
+      "green:wan"
+    ]
+  },
+  "spi_nor_partitions": [
+    {
+      "label": "0:SBL1",
+      "offset": "0x0",
+      "size": "0x40000"
+    },
+    {
+      "label": "0:MIBIB",
+      "offset": "0x40000",
+      "size": "0x20000"
+    },
+    {
+      "label": "0:QSEE",
+      "offset": "0x60000",
+      "size": "0x60000"
+    },
+    {
+      "label": "0:CDT",
+      "offset": "0xc0000",
+      "size": "0x10000"
+    },
+    {
+      "label": "0:DDRPARAMS",
+      "offset": "0xd0000",
+      "size": "0x10000"
+    },
+    {
+      "label": "0:APPSBLENV",
+      "offset": "0xe0000",
+      "size": "0x10000"
+    },
+    {
+      "label": "0:APPSBL",
+      "offset": "0xf0000",
+      "size": "0x80000"
+    },
+    {
+      "label": "0:ART",
+      "offset": "0x170000",
+      "size": "0x10000"
+    },
+    {
+      "label": "0:BOOTCONFIG",
+      "offset": "0x180000",
+      "size": "0x20000"
+    },
+    {
+      "label": "0:BOOTCONFIG1",
+      "offset": "0x1a0000",
+      "size": "0x20000"
+    },
+    {
+      "label": "RESV0",
+      "offset": "0x1c0000",
+      "size": "0x30000"
+    },
+    {
+      "label": "RESV1",
+      "offset": "0x1f0000",
+      "size": "0x10000"
+    }
+  ],
+  "spi_nand_partitions": [
+    {
+      "label": "rootfs",
+      "offset": "0x0",
+      "size": "0x5200000",
+      "compatible": "linux,ubi"
+    },
+    {
+      "label": "RESV2",
+      "offset": "0x5200000",
+      "size": "0x1200000",
+      "compatible": null
+    },
+    {
+      "label": "qcacfg",
+      "offset": "0x6400000",
+      "size": "0xc00000",
+      "compatible": "linux,ubi"
+    },
+    {
+      "label": "qcalog",
+      "offset": "0x7000000",
+      "size": "0x1000000",
+      "compatible": "linux,ubi"
+    }
+  ],
+  "art_calibration_cells": [
+    {
+      "offset_in_art": "0x1000",
+      "size": "0x2f20"
+    },
+    {
+      "offset_in_art": "0x5000",
+      "size": "0x2f20"
+    }
+  ],
+  "limitations": [
+    "Extracted from firmware DTB; physical PCB revision and raw flash not independently verified.",
+    "No new image is approved for flashing until recovery and on-device sysupgrade are tested.",
+    "Preserve bootloader, ART, qcacfg and qcalog partitions."
+  ]
+}

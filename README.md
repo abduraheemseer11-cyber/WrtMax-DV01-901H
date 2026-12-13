@@ -5,10 +5,7 @@ and GitHub Actions integration for an ImmortalWrt source build.
 
 ## Important hardware status
 
-**The DV01-901H hardware port is intentionally marked UNVERIFIED. This repository does not
-produce a flashable DV01-901H image yet.** The submitted specification names IPQ4018, 256 MiB
-RAM and 128 MiB NAND, but does not provide a verified NAND map, switch topology, GPIO map,
-ART/calibration offsets, or a bootloader image format. Those values cannot safely be inferred.
+**The supplied sysupgrade firmware contains a board-specific DTB.** It identifies Qualcomm IPQ4019 (not IPQ4018), 256 MiB RAM, QCA8337N switch, SPI NOR/SPI NAND layouts, Ethernet port labels and ART calibration-cell offsets. The extracted DTB and analysis are stored in `hardware/reference/`. Physical PCB revision, raw NAND backup, recovery and new-image sysupgrade testing remain unverified; no safe-to-flash image is claimed.
 The model's Wi-Fi certification confirms dual-band 2.4/5 GHz operation, but does not establish
 the board's internal wiring or flash layout.
 
@@ -28,12 +25,10 @@ Do not bypass this gate or flash images from another IPQ40xx device.
 
 ## Build
 
-1. Fork this repository.
-2. Run **WrtMax CI** to validate the overlay.
-3. To enable firmware publishing, first complete `hardware/BOARD-VERIFICATION.md`,
-   add the tested DTS and image recipe under `target/linux/ipq40xx/`, add verified board
-   network/LED/upgrade support, and set repository variable `ENABLE_DV01_901H_BUILD=true`.
-4. Never set the variable based on a guess. Verify recovery/serial/TFTP and NAND backup first.
+1. Fork this repository. 2. Review `hardware/reference/ANALYSIS.md` and the extracted DTB.
+3. Run **WrtMax CI** to validate the overlay. 4. Complete `hardware/BOARD-VERIFICATION.md`,
+convert and review the DTB against the matching ImmortalWrt source, add the tested DTS/image
+recipe and verify raw NAND backup and recovery. 5. Only then set `ENABLE_DV01_901H_BUILD=true`.
 
 The firmware workflow uses ImmortalWrt `v24.10.6` if that tag is available; otherwise it
 selects the latest stable `v24.10.x` tag. Build outputs are collected as workflow artifacts.
