@@ -1,0 +1,10 @@
+#!/bin/sh
+uci -q batch <<-EOF
+	set luci.main.mediaurlbase='/luci-static/wrtmax'
+	set luci.main.lang='en'
+	set luci.themes.WrtMax='/luci-static/wrtmax'
+	delete luci.themes.Bootstrap
+	delete luci.themes.Argon
+	commit luci
+EOF
+exit 0

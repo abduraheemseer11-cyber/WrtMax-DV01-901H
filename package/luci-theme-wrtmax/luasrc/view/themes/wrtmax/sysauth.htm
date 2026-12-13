@@ -1,0 +1,41 @@
+<%#
+ WrtMax Custom Login Template (100% WrtMax Branded)
+-%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WrtMax — Sign In</title>
+  <link rel="icon" type="image/svg+xml" href="<%=media%>/img/logo.svg">
+  <link rel="stylesheet" href="<%=media%>/css/wrtmax.css">
+</head>
+<body class="login-page">
+  <div class="wrt-login-card">
+    <div class="wrt-login-logo">
+      <img src="<%=media%>/img/logo.svg" alt="WrtMax">
+    </div>
+    <div class="wrt-login-subtitle">Wireless &amp; Network Management System</div>
+
+    <%- if fuser then %>
+      <div class="wrt-login-error">Invalid username or password. Please try again.</div>
+    <% end -%>
+
+    <form method="post" action="<%=pcdata(luci.http.getenv("REQUEST_URI"))%>">
+      <div class="wrt-login-group">
+        <label for="luci_username">Username</label>
+        <input class="wrt-login-input" id="luci_username" type="text" name="luci_username" value="<%=duser%>" autocomplete="username" required>
+      </div>
+      <div class="wrt-login-group">
+        <label for="luci_password">Password</label>
+        <input class="wrt-login-input" id="luci_password" type="password" name="luci_password" autocomplete="current-password" autofocus>
+      </div>
+      <button type="submit" class="wrt-login-btn">Sign In to WrtMax</button>
+    </form>
+
+    <div class="wrt-login-footer">
+      WrtMax OS &bull; DAVOLINK DV01-901H
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,568 @@
+/* WrtMax Theme - Argon-based Responsive Purple UI (Desktop & Mobile) */
+:root {
+  --wrt-primary: #7c3aed;
+  --wrt-primary-dark: #5b21b6;
+  --wrt-primary-deeper: #3b0764;
+  --wrt-primary-light: #ede9fe;
+  --wrt-accent: #a855f7;
+  --wrt-bg: #f5f3ff;
+  --wrt-card: #ffffff;
+  --wrt-text: #1e1b4b;
+  --wrt-muted: #6b7280;
+  --wrt-border: #ddd6fe;
+  --wrt-sidebar-w: 250px;
+  --wrt-radius: 12px;
+  --wrt-shadow: 0 4px 20px rgba(91, 33, 182, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--wrt-bg);
+  color: var(--wrt-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--wrt-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--wrt-primary-dark);
+}
+
+/* Custom WrtMax Login Screen */
+body.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, #7c3aed 0%, #4c1d95 48%, #1e1b4b 100%);
+  padding: 20px;
+}
+
+.wrt-login-card {
+  width: 100%;
+  max-width: 410px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 36px 32px;
+  box-shadow: 0 24px 50px rgba(17, 12, 46, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-align: center;
+}
+
+.wrt-login-logo {
+  margin-bottom: 8px;
+}
+
+.wrt-login-logo img {
+  height: 52px;
+  width: auto;
+}
+
+.wrt-login-subtitle {
+  color: var(--wrt-muted);
+  font-size: 13px;
+  margin-bottom: 26px;
+}
+
+.wrt-login-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.wrt-login-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--wrt-text);
+}
+
+.wrt-login-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--wrt-border);
+  border-radius: 10px;
+  font-size: 15px;
+  background: #faf8ff;
+  color: var(--wrt-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wrt-login-input:focus {
+  outline: none;
+  border-color: var(--wrt-primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+  background: #ffffff;
+}
+
+.wrt-login-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.wrt-login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(124, 58, 237, 0.45);
+}
+
+.wrt-login-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.wrt-login-footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--wrt-muted);
+}
+
+/* Main Dashboard Layout (Argon Sidebar + Topbar) */
+.wrt-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.wrt-sidebar {
+  width: var(--wrt-sidebar-w);
+  background: linear-gradient(180deg, #2e1065 0%, #1e1b4b 100%);
+  color: #f3e8ff;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+  box-shadow: 4px 0 24px rgba(30, 27, 75, 0.18);
+}
+
+.wrt-brand {
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.wrt-brand-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wrt-brand-badge {
+  background: var(--wrt-primary);
+  color: #ffffff;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.wrt-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+  list-style: none;
+  margin: 0;
+}
+
+.wrt-nav > li {
+  margin-bottom: 4px;
+}
+
+.wrt-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #ddd6fe;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.wrt-nav a:hover,
+.wrt-nav li.active > a {
+  background: linear-gradient(90deg, rgba(124, 58, 237, 0.85) 0%, rgba(109, 40, 217, 0.65) 100%);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.wrt-submenu {
+  list-style: none;
+  padding: 4px 0 6px 16px;
+  margin: 0;
+  display: none;
+}
+
+.wrt-nav li.open > .wrt-submenu,
+.wrt-nav li.active > .wrt-submenu {
+  display: block;
+}
+
+.wrt-submenu a {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #c4b5fd;
+}
+
+.wrt-submenu li.active > a {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Main Content Area */
+.wrt-main {
+  flex: 1;
+  margin-left: var(--wrt-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wrt-topbar {
+  height: 62px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--wrt-border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 2px 10px rgba(91, 33, 182, 0.04);
+}
+
+.wrt-mobile-toggle {
+  display: none;
+  background: var(--wrt-primary-light);
+  color: var(--wrt-primary-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wrt-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.wrt-status-pill {
+  background: var(--wrt-primary-light);
+  color: var(--wrt-primary-dark);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wrt-content {
+  padding: 24px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+/* LuCI Cards, Tables, Inputs & Buttons Override */
+.cbi-map > h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--wrt-text);
+  margin: 0 0 8px 0;
+}
+
+.cbi-map-descr {
+  color: var(--wrt-muted);
+  margin-bottom: 20px;
+}
+
+.cbi-section {
+  background: var(--wrt-card);
+  border-radius: var(--wrt-radius);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--wrt-shadow);
+  border: 1px solid var(--wrt-border);
+}
+
+.cbi-section > h3 {
+  margin: 0 0 16px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--wrt-primary-light);
+  color: var(--wrt-primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cbi-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f3ff;
+}
+
+.cbi-value:last-child {
+  border-bottom: none;
+}
+
+.cbi-value-title {
+  width: 240px;
+  font-weight: 600;
+  color: var(--wrt-text);
+  padding-right: 16px;
+}
+
+.cbi-value-field {
+  flex: 1;
+  min-width: 220px;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea,
+.cbi-input-text,
+.cbi-input-select {
+  width: 100%;
+  max-width: 360px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--wrt-border);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--wrt-text);
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--wrt-primary);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+/* Buttons */
+.btn,
+.cbi-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid var(--wrt-border);
+  background: #ffffff;
+  color: var(--wrt-text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn:hover,
+.cbi-button:hover {
+  background: var(--wrt-primary-light);
+  border-color: var(--wrt-primary);
+}
+
+.cbi-button-apply,
+.cbi-button-save,
+.cbi-button-positive,
+.btn.primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+}
+
+.cbi-button-apply:hover,
+.cbi-button-save:hover,
+.cbi-button-positive:hover,
+.btn.primary:hover {
+  background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+  color: #ffffff;
+}
+
+.cbi-button-reset,
+.cbi-button-negative {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+
+.cbi-page-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 0;
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table .tr {
+  border-bottom: 1px solid var(--wrt-primary-light);
+}
+
+.table .th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--wrt-primary-light);
+  color: var(--wrt-primary-dark);
+  font-weight: 700;
+}
+
+.table .td {
+  padding: 11px 12px;
+}
+
+/* Tabs */
+.cbi-tabmenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px 0;
+}
+
+.cbi-tabmenu > li > a {
+  display: block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--wrt-border);
+  color: var(--wrt-text);
+  font-weight: 600;
+}
+
+.cbi-tabmenu > li.cbi-tab > a {
+  background: var(--wrt-primary);
+  color: #ffffff;
+  border-color: var(--wrt-primary);
+}
+
+/* Footer */
+.wrt-footer {
+  padding: 16px 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--wrt-muted);
+  border-top: 1px solid var(--wrt-border);
+  background: #ffffff;
+}
+
+/* Responsive Mobile View */
+@media (max-width: 900px) {
+  .wrt-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .wrt-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .wrt-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 12, 46, 0.5);
+    z-index: 950;
+  }
+
+  .wrt-backdrop.open {
+    display: block;
+  }
+
+  .wrt-main {
+    margin-left: 0;
+  }
+
+  .wrt-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wrt-content {
+    padding: 16px;
+  }
+
+  .cbi-section {
+    padding: 16px;
+  }
+
+  .cbi-value-title {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  select,
+  .cbi-input-text,
+  .cbi-input-select {
+    max-width: 100%;
+  }
+
+  .table,
+  .table .tr,
+  .table .td {
+    display: block;
+    width: 100%;
+  }
+
+  .table .th {
+    display: none;
+  }
+
+  .table .tr {
+    padding: 8px 0;
+  }
+}

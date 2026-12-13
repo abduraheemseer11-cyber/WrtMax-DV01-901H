@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WrtMax — {{ striptags(boardinfo.hostname ?? 'DAVOLINK DV01-901H') }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ media }}/img/logo.svg">
+  <link rel="stylesheet" href="{{ media }}/css/wrtmax.css">
+  <script src="{{ resource }}/cbi.js"></script>
+  <script src="{{ media }}/js/wrtmax.js" defer></script>
+</head>
+<body class="lang_en">
+  <div id="wrt-backdrop" class="wrt-backdrop"></div>
+  <div class="wrt-layout">
+    <aside id="wrt-sidebar" class="wrt-sidebar">
+      <div class="wrt-brand">
+        <a href="{{ dispatcher.build_url('admin', 'wrtmax', 'overview') }}" class="wrt-brand-title">
+          <span>WrtMax</span>
+          <span class="wrt-brand-badge">OS</span>
+        </a>
+      </div>
+      <ul class="wrt-nav" id="mainmenu">
+        <li><a href="{{ dispatcher.build_url('admin', 'wrtmax', 'overview') }}">Network Overview</a></li>
+        <li><a href="{{ dispatcher.build_url('admin', 'wrtmax', 'wizard') }}">Quick Setup</a></li>
+        <li><a href="{{ dispatcher.build_url('admin', 'wrtmax', 'security') }}">Security</a></li>
+        <li><a href="{{ dispatcher.build_url('admin', 'wrtmax', 'advanced') }}">Advanced Settings</a></li>
+        <li>
+          <a href="#" class="has-sub">System Status</a>
+          <ul class="wrt-submenu">
+            <li><a href="{{ dispatcher.build_url('admin', 'status', 'overview') }}">System Info</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'status', 'routes') }}">Routes</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'status', 'logs') }}">System Log</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" class="has-sub">Network</a>
+          <ul class="wrt-submenu">
+            <li><a href="{{ dispatcher.build_url('admin', 'network', 'network') }}">Interfaces</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'network', 'wireless') }}">Wireless</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'network', 'dhcp') }}">DHCP &amp; DNS</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'network', 'firewall') }}">Firewall</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#" class="has-sub">System</a>
+          <ul class="wrt-submenu">
+            <li><a href="{{ dispatcher.build_url('admin', 'system', 'system') }}">System Properties</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'system', 'admin') }}">Administration</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'system', 'flash') }}">Backup / Flash Firmware</a></li>
+            <li><a href="{{ dispatcher.build_url('admin', 'system', 'reboot') }}">Reboot</a></li>
+          </ul>
+        </li>
+        <li><a href="{{ dispatcher.build_url('admin', 'logout') }}">Logout</a></li>
+      </ul>
+    </aside>
+
+    <div class="wrt-main">
+      <header class="wrt-topbar">
+        <button id="wrt-mobile-toggle" class="wrt-mobile-toggle" type="button" aria-label="Menu">&#9776;</button>
+        <div class="wrt-topbar-right">
+          <span class="wrt-status-pill">WrtMax &bull; 192.168.1.20</span>
+        </div>
+      </header>
+      <main id="maincontent" class="wrt-content">
+        <div id="view">
