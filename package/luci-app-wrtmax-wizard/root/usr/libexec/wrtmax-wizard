@@ -1,18 +1,259 @@
 #!/bin/sh
-# Validated, conservative backend entry point for future wizard actions.
-# It intentionally rejects unimplemented topology changes rather than guessing.
+# WrtMax Real Backend Configurator (UCI + Service Reload)
 set -eu
-action="${1:-}"
-case "$action" in
-  status)
-    ubus call system board
-    ;;
-  apply)
-    echo "WrtMax: apply requires a verified board profile; no network changes made." >&2
-    exit 78
-    ;;
-  *)
-    echo "Usage: $0 {status|apply}" >&2
-    exit 64
-    ;;
+
+ACTION="${1:-apply}"
+
+apply_wizard() {
+    MODE="$(uci -q get wrtmax.general.mode || echo 'ap')"
+    IPADDR="$(uci -q get wrtmax.general.ipaddr || echo '192.168.1.20')"
+    NETMASK="$(uci -q get wrtmax.general.netmask || echo '255.255.255.0')"
+    GATEWAY="$(uci -q get wrtmax.general.gateway || echo '')"
+    DNS="$(uci -q get wrtmax.general.dns || echo '')"
+    VLAN_ID="$(uci -q get wrtmax.general.vlan_id || echo '10')"
+    PPPOE_USER="$(uci -q get wrtmax.general.pppoe_user || echo '')"
+    PPPOE_PASS="$(uci -q get wrtmax.general.pppoe_pass || echo '')"
+
+    SSID_2G="$(uci -q get wrtmax.general.ssid_2g || echo 'AbduRaheem_2G')"
+    KEY_2G="$(uci -q get wrtmax.general.key_2g || echo '')"
+    CH_2G="$(uci -q get wrtmax.general.channel_2g || echo '6')"
+    W_2G="$(uci -q get wrtmax.general.width_2g || echo 'HT20')"
+
+    SSID_5G="$(uci -q get wrtmax.general.ssid_5g || echo 'AbduRaheem_5G')"
+    KEY_5G="$(uci -q get wrtmax.general.key_5g || echo '')"
+    CH_5G="$(uci -q get wrtmax.general.channel_5g || echo '36')"
+    W_5G="$(uci -q get wrtmax.general.width_5g || echo 'HT40')"
+
+    MESH_ID="$(uci -q get wrtmax.general.mesh_id || echo 'WrtMax_Mesh')"
+    MESH_KEY="$(uci -q get wrtmax.general.mesh_key || echo '')"
+    ROOT_PASS="$(uci -q get wrtmax.general.root_password || echo '')"
+    CLEAN="$(uci -q get wrtmax.general.clean || echo '0')"
+
+    if [ "$CLEAN" = "1" ]; then
+        uci -q delete network.vlan_net 2>/dev/null || true
+        uci -q delete network.vlan_dev 2>/dev/null || true
+        uci -q delete wireless.mesh0 2>/dev/null || true
+        uci -q set wrtmax.general.clean='0'
+    fi
+
+    # Update root password if provided, then clear plain-text from UCI
+    if [ -n "$ROOT_PASS" ]; then
+        printf "%s\n%s\n" "$ROOT_PASS" "$ROOT_PASS" | passwd root >/dev/null 2>&1 || true
+        uci -q delete wrtmax.general.root_password 2>/dev/null || true
+    fi
+
+    # Base LAN configuration
+    uci -q set network.lan=interface
+    uci -q set network.lan.device='br-lan'
+    uci -q set network.lan.proto='static'
+    uci -q set network.lan.ipaddr="$IPADDR"
+    uci -q set network.lan.netmask="$NETMASK"
+    [ -n "$GATEWAY" ] && uci -q set network.lan.gateway="$GATEWAY" || uci -q delete network.lan.gateway 2>/dev/null || true
+    [ -n "$DNS" ] && uci -q set network.lan.dns="$DNS" || uci -q delete network.lan.dns 2>/dev/null || true
+
+    # Configure Bridge Ports (All 5 ports in br-lan unless PPPoE router mode)
+    if uci -q get network.@device[0] >/dev/null 2>&1; then
+        uci -q delete network.@device[0].ports 2>/dev/null || true
+        if [ "$MODE" = "pppoe_ap" ]; then
+            for p in lan1 lan2 lan3 lan4; do
+                uci -q add_list network.@device[0].ports="$p"
+            done
+            uci -q set network.wan=interface
+            uci -q set network.wan.device='wan'
+            uci -q set network.wan.proto='pppoe'
+            uci -q set network.wan.username="$PPPOE_USER"
+            uci -q set network.wan.password="$PPPOE_PASS"
+            uci -q set dhcp.lan.ignore='0'
+        else
+            for p in lan1 lan2 lan3 lan4 wan; do
+                uci -q add_list network.@device[0].ports="$p"
+            done
+            uci -q delete network.wan 2>/dev/null || true
+            uci -q delete network.wan6 2>/dev/null || true
+            uci -q set dhcp.lan.ignore='1'
+        fi
+    fi
+
+    # Target wireless network (lan or vlan_net)
+    TARGET_NET="lan"
+    case "$MODE" in
+        *_vlan)
+            TARGET_NET="vlan_net"
+            uci -q set network.vlan_dev=device
+            uci -q set network.vlan_dev.type='8021q'
+            uci -q set network.vlan_dev.ifname='br-lan'
+            uci -q set network.vlan_dev.vid="$VLAN_ID"
+            uci -q set network.vlan_dev.name="br-lan.$VLAN_ID"
+
+            uci -q set network.vlan_net=interface
+            uci -q set network.vlan_net.device="br-lan.$VLAN_ID"
+            uci -q set network.vlan_net.proto='none'
+            ;;
+        *)
+            uci -q delete network.vlan_net 2>/dev/null || true
+            uci -q delete network.vlan_dev 2>/dev/null || true
+            ;;
+    esac
+
+    # Configure Radios
+    if uci -q get wireless.radio0 >/dev/null 2>&1; then
+        uci -q set wireless.radio0.channel="$CH_2G"
+        uci -q set wireless.radio0.htmode="$W_2G"
+        uci -q set wireless.radio0.disabled='0'
+    fi
+    if uci -q get wireless.radio1 >/dev/null 2>&1; then
+        uci -q set wireless.radio1.channel="$CH_5G"
+        uci -q set wireless.radio1.htmode="$W_5G"
+        uci -q set wireless.radio1.disabled='0'
+    fi
+
+    # Wireless Modes: AP, WDS AP, WDS STA, MESH
+    WMODE="ap"
+    WDS_FLAG="0"
+    case "$MODE" in
+        wds_ap*) WMODE="ap"; WDS_FLAG="1" ;;
+        wds_sta*) WMODE="sta"; WDS_FLAG="1" ;;
+        *) WMODE="ap"; WDS_FLAG="0" ;;
+    esac
+
+    if uci -q get wireless.default_radio0 >/dev/null 2>&1; then
+        uci -q set wireless.default_radio0.mode="$WMODE"
+        uci -q set wireless.default_radio0.wds="$WDS_FLAG"
+        uci -q set wireless.default_radio0.network="$TARGET_NET"
+        uci -q set wireless.default_radio0.ssid="$SSID_2G"
+        if [ -n "$KEY_2G" ]; then
+            uci -q set wireless.default_radio0.encryption='psk2'
+            uci -q set wireless.default_radio0.key="$KEY_2G"
+        else
+            uci -q set wireless.default_radio0.encryption='none'
+            uci -q delete wireless.default_radio0.key 2>/dev/null || true
+        fi
+    fi
+
+    if uci -q get wireless.default_radio1 >/dev/null 2>&1; then
+        uci -q set wireless.default_radio1.mode="$WMODE"
+        uci -q set wireless.default_radio1.wds="$WDS_FLAG"
+        uci -q set wireless.default_radio1.network="$TARGET_NET"
+        uci -q set wireless.default_radio1.ssid="$SSID_5G"
+        if [ -n "$KEY_5G" ]; then
+            uci -q set wireless.default_radio1.encryption='psk2'
+            uci -q set wireless.default_radio1.key="$KEY_5G"
+        else
+            uci -q set wireless.default_radio1.encryption='none'
+            uci -q delete wireless.default_radio1.key 2>/dev/null || true
+        fi
+    fi
+
+    # 802.11s MESH interface on 5GHz radio1
+    case "$MODE" in
+        mesh*)
+            uci -q set wireless.mesh0=wifi-iface
+            uci -q set wireless.mesh0.device='radio1'
+            uci -q set wireless.mesh0.mode='mesh'
+            uci -q set wireless.mesh0.mesh_id="$MESH_ID"
+            uci -q set wireless.mesh0.mesh_fwding='1'
+            uci -q set wireless.mesh0.network="$TARGET_NET"
+            if [ -n "$MESH_KEY" ]; then
+                uci -q set wireless.mesh0.encryption='sae'
+                uci -q set wireless.mesh0.key="$MESH_KEY"
+            else
+                uci -q set wireless.mesh0.encryption='none'
+                uci -q delete wireless.mesh0.key 2>/dev/null || true
+            fi
+            ;;
+        *)
+            uci -q delete wireless.mesh0 2>/dev/null || true
+            ;;
+    esac
+
+    uci -q commit wrtmax
+    uci -q commit network
+    uci -q commit dhcp
+    uci -q commit wireless
+
+    /etc/init.d/network reload >/dev/null 2>&1 || true
+    /etc/init.d/dnsmasq restart >/dev/null 2>&1 || true
+    wifi reload >/dev/null 2>&1 || true
+}
+
+apply_security() {
+    DIS="$(uci -q get wrtmax-security.general.disable_reset || echo '0')"
+    HOLD="$(uci -q get wrtmax-security.general.hold_seconds || echo '10')"
+    ACT="$(uci -q get wrtmax-security.general.reset_action || echo 'factory')"
+
+    mkdir -p /etc/rc.button
+    cat <<EOF > /etc/rc.button/reset
+#!/bin/sh
+[ "\$ACTION" = "released" ] || exit 0
+[ "$DIS" = "1" ] && exit 0
+[ "$ACT" = "ignore" ] && exit 0
+if [ "\$SEEN" -ge "$HOLD" ]; then
+    if [ "$ACT" = "reboot" ]; then
+        reboot
+    else
+        firstboot -y && reboot
+    fi
+fi
+exit 0
+EOF
+    chmod +x /etc/rc.button/reset
+}
+
+apply_advanced() {
+    TX="$(uci -q get wrtmax-advanced.general.txpower || echo '30')"
+    NAT="$(uci -q get wrtmax-advanced.general.nat || echo '0')"
+    DHCP_EN="$(uci -q get wrtmax-advanced.general.dhcp_server || echo '0')"
+    FW_EN="$(uci -q get wrtmax-advanced.general.firewall || echo '1')"
+    WC_EN="$(uci -q get wrtmax-advanced.general.watchcat || echo '0')"
+    WC_HOST="$(uci -q get wrtmax-advanced.general.watchcat_host || echo '8.8.8.8')"
+
+    uci -q set wireless.radio0.txpower="$TX" 2>/dev/null || true
+    uci -q set wireless.radio1.txpower="$TX" 2>/dev/null || true
+    uci -q commit wireless
+
+    if [ "$DHCP_EN" = "1" ]; then
+        uci -q set dhcp.lan.ignore='0'
+    else
+        uci -q set dhcp.lan.ignore='1'
+    fi
+    uci -q commit dhcp
+
+    if [ "$NAT" = "1" ]; then
+        uci -q set firewall.@zone[0].masq='1' 2>/dev/null || true
+    else
+        uci -q set firewall.@zone[0].masq='0' 2>/dev/null || true
+    fi
+    uci -q commit firewall
+
+    if [ "$FW_EN" = "1" ]; then
+        /etc/init.d/firewall enable >/dev/null 2>&1 || true
+        /etc/init.d/firewall start >/dev/null 2>&1 || true
+    else
+        /etc/init.d/firewall stop >/dev/null 2>&1 || true
+        /etc/init.d/firewall disable >/dev/null 2>&1 || true
+    fi
+
+    if [ -x /etc/init.d/watchcat ]; then
+        if [ "$WC_EN" = "1" ]; then
+            uci -q set watchcat.@watchcat[0].pinghosts="$WC_HOST" 2>/dev/null || true
+            uci -q commit watchcat
+            /etc/init.d/watchcat enable >/dev/null 2>&1 || true
+            /etc/init.d/watchcat start >/dev/null 2>&1 || true
+        else
+            /etc/init.d/watchcat stop >/dev/null 2>&1 || true
+            /etc/init.d/watchcat disable >/dev/null 2>&1 || true
+        fi
+    fi
+
+    /etc/init.d/dnsmasq restart >/dev/null 2>&1 || true
+    wifi reload >/dev/null 2>&1 || true
+}
+
+case "$ACTION" in
+    apply) apply_wizard ;;
+    security) apply_security ;;
+    advanced) apply_advanced ;;
+    *) echo "Usage: $0 {apply|security|advanced}" >&2; exit 1 ;;
 esac
+
+exit 0

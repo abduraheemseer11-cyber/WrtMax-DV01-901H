@@ -1,25 +1,43 @@
 {
   "luci-app-wrtmax-wizard": {
-    "description": "Grant WrtMax wizard access to limited UCI and service operations",
+    "description": "Grant access to WrtMax Quick Setup, Security and Advanced controls",
     "read": {
+      "uci": [
+        "wrtmax",
+        "wrtmax-security",
+        "wrtmax-advanced",
+        "network",
+        "wireless",
+        "dhcp",
+        "firewall"
+      ],
       "ubus": {
-        "uci": [
-          "get"
-        ],
         "system": [
-          "board"
+          "board",
+          "info"
+        ],
+        "network.interface": [
+          "dump"
+        ],
+        "iwinfo": [
+          "info",
+          "devices"
         ]
       }
     },
     "write": {
-      "ubus": {
-        "uci": [
-          "set",
-          "apply",
-          "confirm",
-          "rollback",
-          "delete",
-          "add"
+      "uci": [
+        "wrtmax",
+        "wrtmax-security",
+        "wrtmax-advanced",
+        "network",
+        "wireless",
+        "dhcp",
+        "firewall"
+      ],
+      "file": {
+        "/usr/libexec/wrtmax-wizard": [
+          "exec"
         ]
       }
     }

@@ -1,30 +1,43 @@
 {
   "admin/wrtmax": {
     "title": "WrtMax",
-    "order": 5,
+    "order": 1,
     "action": {
       "type": "firstchild"
+    },
+    "depends": {
+      "acl": [
+        "luci-app-wrtmax-wizard"
+      ]
+    }
+  },
+  "admin/wrtmax/overview": {
+    "title": "Network Overview",
+    "order": 10,
+    "action": {
+      "type": "view",
+      "path": "wrtmax/overview"
     }
   },
   "admin/wrtmax/wizard": {
-    "title": "البرمجة السريعة",
-    "order": 10,
+    "title": "Quick Setup",
+    "order": 20,
     "action": {
       "type": "view",
       "path": "wrtmax/wizard"
     }
   },
   "admin/wrtmax/security": {
-    "title": "إعدادات الحماية",
-    "order": 20,
+    "title": "Security",
+    "order": 30,
     "action": {
       "type": "view",
       "path": "wrtmax/security"
     }
   },
   "admin/wrtmax/advanced": {
-    "title": "إعدادات متقدمة",
-    "order": 30,
+    "title": "Advanced Settings",
+    "order": 40,
     "action": {
       "type": "view",
       "path": "wrtmax/advanced"
