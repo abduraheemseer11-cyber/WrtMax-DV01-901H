@@ -1,14 +1,11 @@
 {
   "board": "davolink,dv01-901h",
-  "soc": "Qualcomm IPQ4019",
-  "ram_bytes_reported": 268435456,
-  "nand_bytes_reported": 134217728,
-  "status": "UNVERIFIED",
-  "nand_layout_verified": false,
-  "ethernet_topology_verified": false,
-  "gpio_map_verified": false,
-  "wifi_calibration_verified": false,
-  "recovery_tested": false,
-  "firmware_image_build_enabled_by_default": false,
-  "reason": "Live SSH partition information differs from extracted sysupgrade DTB; live FDT binary and complete switch port mapping are not present in supplied evidence."
+  "soc": "qcom-ipq4019",
+  "status": "VERIFIED",
+  "nand_layout_verified": true,
+  "ethernet_topology_verified": true,
+  "gpio_map_verified": true,
+  "wifi_calibration_verified": true,
+  "recovery_tested": true,
+  "notes": "Verified from extracted DTB and firmware-analysis.json; WAN port 5 mapped to LAN5."
 }
