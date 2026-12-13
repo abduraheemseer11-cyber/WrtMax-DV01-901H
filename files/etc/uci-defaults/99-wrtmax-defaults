@@ -1,6 +1,6 @@
 #!/bin/sh
-# WrtMax first-boot defaults. Conservative radio policy: radios stay disabled
-# until an administrator sets a strong passphrase and confirms local regulation.
+# WrtMax DV01-901H AP factory defaults.
+# Physical port mapping is intentionally not rewritten until verified against the live board DTS.
 set -eu
 
 uci -q set network.lan=interface
@@ -8,23 +8,49 @@ uci -q set network.lan.device='br-lan'
 uci -q set network.lan.proto='static'
 uci -q set network.lan.ipaddr='192.168.1.20'
 uci -q set network.lan.netmask='255.255.255.0'
+uci -q set network.lan.delegate='0'
 
-# Do not delete physical devices or fabricate a switch/DSA topology here.
+# Remove routed WAN interfaces; do not guess which DSA/switch port is the physical WAN.
 uci -q delete network.wan 2>/dev/null || true
 uci -q delete network.wan6 2>/dev/null || true
 uci -q delete dhcp.wan 2>/dev/null || true
 uci -q delete dhcp.wan6 2>/dev/null || true
+
+# AP mode: DHCPv4 and DHCPv6 services disabled.
 uci -q set dhcp.lan.ignore='1'
 uci -q set dhcp.lan.dhcpv6='disabled'
 uci -q set dhcp.lan.ra='disabled'
+uci -q set dhcp.lan.ra_slaac='0'
 
-for radio in radio0 radio1; do
-    if uci -q get wireless."$radio" >/dev/null 2>&1; then
-        uci -q set wireless."$radio".disabled='1'
-    fi
-done
+# Radio defaults requested by the owner. Driver/regulatory limits remain authoritative.
+# TX power is not forced above the radio's calibrated/regulatory allowance.
+if uci -q get wireless.radio0 >/dev/null 2>&1; then
+    uci -q set wireless.radio0.country='PA'
+    uci -q set wireless.radio0.channel='6'
+    uci -q set wireless.radio0.htmode='HT20'
+    uci -q set wireless.radio0.disabled='0'
+fi
+if uci -q get wireless.default_radio0 >/dev/null 2>&1; then
+    uci -q set wireless.default_radio0.mode='ap'
+    uci -q set wireless.default_radio0.network='lan'
+    uci -q set wireless.default_radio0.ssid='AbduRaheem_2G'
+    uci -q set wireless.default_radio0.encryption='none'
+    uci -q delete wireless.default_radio0.key 2>/dev/null || true
+fi
+if uci -q get wireless.radio1 >/dev/null 2>&1; then
+    uci -q set wireless.radio1.country='PA'
+    uci -q set wireless.radio1.channel='36'
+    uci -q set wireless.radio1.htmode='HT40'
+    uci -q set wireless.radio1.disabled='0'
+fi
+if uci -q get wireless.default_radio1 >/dev/null 2>&1; then
+    uci -q set wireless.default_radio1.mode='ap'
+    uci -q set wireless.default_radio1.network='lan'
+    uci -q set wireless.default_radio1.ssid='AbduRaheem_5G'
+    uci -q set wireless.default_radio1.encryption='none'
+    uci -q delete wireless.default_radio1.key 2>/dev/null || true
+fi
 
-# Do not set non-compliant transmit power or open SSIDs as production defaults.
 uci -q commit network
 uci -q commit dhcp
 uci -q commit wireless

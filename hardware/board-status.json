@@ -1,16 +1,14 @@
 {
-  "vendor": "DAVOLINK",
-  "model": "DV01-901H",
-  "soc_from_embedded_dtb": "Qualcomm IPQ4019",
-  "status": "PARTIALLY_VERIFIED_FROM_SUPPLIED_FIRMWARE",
-  "evidence": "hardware/reference/firmware-analysis.json",
-  "embedded_device_tree_extracted": true,
-  "nand_partition_map_extracted": true,
-  "ethernet_switch_and_port_labels_extracted": true,
-  "wifi_calibration_cell_offsets_extracted": true,
-  "physical_board_revision_verified": false,
-  "raw_nand_backup_verified": false,
-  "recovery_procedure_tested": false,
-  "sysupgrade_on_physical_device_tested": false,
-  "firmware_image_build_allowed": false
+  "board": "davolink,dv01-901h",
+  "soc": "Qualcomm IPQ4019",
+  "ram_bytes_reported": 268435456,
+  "nand_bytes_reported": 134217728,
+  "status": "UNVERIFIED",
+  "nand_layout_verified": false,
+  "ethernet_topology_verified": false,
+  "gpio_map_verified": false,
+  "wifi_calibration_verified": false,
+  "recovery_tested": false,
+  "firmware_image_build_enabled_by_default": false,
+  "reason": "Live SSH partition information differs from extracted sysupgrade DTB; live FDT binary and complete switch port mapping are not present in supplied evidence."
 }

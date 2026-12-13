@@ -67,14 +67,8 @@ jobs:
           set -euo pipefail
           git clone https://github.com/immortalwrt/immortalwrt.git immortalwrt
           cd immortalwrt
-          if git rev-parse -q --verify 'refs/tags/v24.10.6' >/dev/null; then
-            git checkout v24.10.6
-          else
-            git fetch --tags
-            TAG="$(git tag -l 'v24.10.*' --sort=-version:refname | head -n1)"
-            test -n "$TAG"
-            git checkout "$TAG"
-          fi
+          git fetch --tags
+          git checkout v24.10.8
       - name: Apply WrtMax overlay
         run: |
           set -euo pipefail

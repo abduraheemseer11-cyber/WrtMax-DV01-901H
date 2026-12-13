@@ -1,4 +1,4 @@
-# WrtMax — DAVOLINK DV01-901H (ImmortalWrt 24.10.x)
+# WrtMax — DAVOLINK DV01-901H (ImmortalWrt 24.10.8)
 
 This repository contains the WrtMax LuCI theme, wizard application, first-boot defaults,
 and GitHub Actions integration for an ImmortalWrt source build.
@@ -36,13 +36,15 @@ GitHub Release publishing occurs only for tagged builds and only after the hardw
 
 ## Factory defaults
 
-The submitted brief asks for LAN `192.168.1.20`, DHCP server off, no WAN/WAN6 UCI interfaces,
-open SSIDs `AbduRaheem_2G` and `AbduRaheem_5G`, channels 6/36 and HT20/VHT40. Open Wi-Fi and
-high TX-power requests are unsafe defaults for a production router. This repository uses
-WPA2-PSK with a unique password placeholder generated on first boot? No: credentials are not
-generated without a user-provided secret. Consequently, the defaults script keeps radios
-disabled until a password is configured, and does not request TX power beyond regulatory limits.
-Change these choices only in a controlled lab and comply with local radio regulations.
+The first-boot script applies the requested AP profile: LAN `192.168.1.20`, DHCPv4/DHCPv6
+disabled, WAN/WAN6 UCI interfaces removed, open SSIDs `AbduRaheem_2G` and `AbduRaheem_5G`,
+country `PA`, channel 6/HT20 and channel 36/HT40. Open Wi-Fi provides no encryption or client
+privacy; use it only where this is intentional. TX power is left to the radio driver and
+regulatory database rather than forcing unsupported 36/30 dBm values.
+
+The script deliberately does not rewrite the physical switch bridge: the live SSH evidence
+does not include the live FDT binary or a complete port-to-switch map. The WAN jack cannot
+safely be converted into LAN until that topology is verified.
 
 ## Notes
 
